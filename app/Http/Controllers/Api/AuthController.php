@@ -10,6 +10,18 @@ use App\Models\User;
 class AuthController extends Controller
 {
     /**
+     * @OA\Info(
+     *    title="Laravel Swagger API Documentation",
+     *    version="1.0.0",
+     * ),
+     *   @OA\SecurityScheme(
+     *       securityScheme="bearerAuth",
+     *       in="header",
+     *       name="Authorization",
+     *       type="http",
+     *       scheme="bearer",
+     *       bearerFormat="JWT",
+     *    ),
      * @OA\Post(
      *     path="/api/login",
      *     tags={"Auth"},
