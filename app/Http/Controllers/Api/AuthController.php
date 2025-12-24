@@ -9,6 +9,41 @@ use App\Models\User;
 
 class AuthController extends Controller
 {
+    /**
+     * @OA\Info(
+     *    title="Laravel Swagger API Documentation",
+     *    version="1.0.0",
+     * ),
+     *   @OA\SecurityScheme(
+     *       securityScheme="bearerAuth",
+     *       in="header",
+     *       name="Authorization",
+     *       type="http",
+     *       scheme="bearer",
+     *       bearerFormat="JWT",
+     *    ),
+     * @OA\Post(
+     *     path="/api/login",
+     *     tags={"Auth"},
+     *     summary="Login user",
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"email","password"},
+     *             @OA\Property(property="email", type="string", example="admin@example.com"),
+     *             @OA\Property(property="password", type="string", example="password")
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Login success"
+     *     ),
+     *     @OA\Response(
+     *         response=401,
+     *         description="Unauthorized"
+     *     )
+     * )
+     */
     public function login(Request $request)
     {
         if (!Auth::attempt($request->only('email', 'password'))) {
